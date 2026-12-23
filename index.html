@@ -504,6 +504,21 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
 .bd-ui{font-family:'Inter',sans-serif; font-weight:700; font-size:.94em; color:var(--forest);}
 .bd-i b.pos{color:#2f7d4f; font-weight:900;} .bd-i b.neg{color:#A4373A; font-weight:900;}
 
+/* ═══ review_kit: Save / Open / Undo, the saved line, the confirm box ═══ */
+.rk-file{display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin-bottom:.45rem;}
+.rk-file .bd-btn{padding:.28rem .55rem; font-size:.72rem;}
+.rk-saved{flex-basis:100%; font-size:.64rem; font-style:italic; color:#7d8c85; line-height:1.35;}
+.rk-saved.warn{color:#A4373A; font-style:normal; font-weight:700;}
+.rk-saved b{color:var(--forest);}
+.bd-btn[disabled]{opacity:.45; cursor:default;}
+.bd-btn[disabled]:hover{border-color:var(--line);}
+.rk-cfm{width:min(28rem,100%);}
+.rk-cfm-t{font-family:'Merriweather',serif; font-size:.92rem; line-height:1.55; color:#2b3a34; margin:.2rem 0 .4rem;}
+.rk-cfm-t b{color:var(--forest);}
+.rk-pdfkey th{font-size:clamp(.7rem,1.04vw,.8rem);}
+.rk-ilink{color:var(--forest-mid); font-family:'Inter',sans-serif; font-weight:700; font-size:.92em;
+  text-decoration:underline; text-underline-offset:.15em;}
+
 
 /* ── standalone-only: no deck chrome, so reclaim the side padding ── */
 /* The engine pins .footer bottom-right, where it lands on top of the analysis
@@ -621,6 +636,13 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
 
       <!-- ── analysis ── -->
       <div class="bd-panel">
+        <div class="rk-file">
+          <button class="bd-btn" type="button" data-undo disabled title="Undo (Ctrl/Cmd+Z)">&#8630; Undo</button>
+          <button class="bd-btn" type="button" data-save title="Download your work as a file">&#128190; Save</button>
+          <button class="bd-btn" type="button" data-open title="Open a file you saved earlier">&#128194; Open</button>
+          <input type="file" accept=".json,application/json" data-rkfile hidden>
+          <div class="rk-saved" data-saved>Your work saves in this browser as you go.</div>
+        </div>
         <div class="bd-mix">
           <div class="bd-mixrow"><span class="bd-dot s"></span>Social<i data-c="soc">0</i><div class="bd-mb"><b data-mb="soc"></b></div></div>
           <div class="bd-mixrow"><span class="bd-dot e"></span>Ecological<i data-c="eco">0</i><div class="bd-mb"><b data-mb="eco"></b></div></div>
@@ -745,10 +767,24 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
             Phoenix. They stop where your own thinking begins: the lens, the explanation and the
             AI note are yours. The two <i>loop demos</i> are not biomes; they are there to show
             what reinforcing and balancing feedback look like.</p>
+          <div class="bd-i-rule"><span>Saving your work</span></div>
+          <p class="bd-i-p">Your work saves in this browser as you go, so closing the tab loses nothing. <span class="bd-ui">Save</span> downloads a file you can <span class="bd-ui">Open</span> on any computer, and <span class="bd-ui">Undo</span> (or Ctrl/Cmd+Z) steps back.</p>
+          <p class="bd-i-p"><span class="bd-ui">Save as PDF</span> opens your browser&rsquo;s print window. Don&rsquo;t pick a printer: change where it goes to a PDF.</p>
+          <table class="bd-i-key rk-pdfkey"><tr><th>Windows</th><td>set <b>Printer</b> or <b>Destination</b> to <i>Save as PDF</i> or <i>Microsoft Print to PDF</i>. <a class="rk-ilink" href="https://pureinfotech.com/print-pdf-windows-11-10/" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">pureinfotech guide</a></td></tr><tr><th>Mac</th><td>click the <b>PDF</b> menu at the bottom of the window, then <i>Save as PDF</i>. <a class="rk-ilink" href="https://support.apple.com/guide/mac-help/save-a-document-as-a-pdf-on-mac-mchlp1531/mac" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Apple Support</a></td></tr><tr><th>Chromebook or Chrome</th><td>set <b>Destination</b> to <i>Save as PDF</i>, then <b>Save</b>. <a class="rk-ilink" href="https://support.google.com/chrome/answer/1069693" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Chrome Help</a></td></tr><tr><th>Firefox</th><td>set <b>Destination</b> to <i>Save to PDF</i>. <a class="rk-ilink" href="https://support.mozilla.org/en-US/kb/how-print-web-pages-firefox" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Mozilla Support</a></td></tr></table>
         </div>
         <div class="bd-modal-foot">
-          <span class="bd-modal-note">Nothing is uploaded or stored &mdash; your work lives in this browser tab until you save the PDF.</span>
+          <span class="bd-modal-note">Nothing is uploaded anywhere. Your work stays on this computer until you save or print it.</span>
           <button class="bd-btn pdf" type="button" data-info-close>Close</button>
+        </div>
+      </div>
+    </div>
+    <div class="bd-modal" data-rkcfm hidden>
+      <div class="bd-modal-card rk-cfm" role="alertdialog" aria-modal="true" aria-label="Please confirm">
+        <p class="rk-cfm-t" data-rkcfm-t></p>
+        <div class="bd-modal-foot">
+          <span class="bd-modal-note"></span>
+          <button class="bd-btn" type="button" data-rkcfm-no>Cancel</button>
+          <button class="bd-btn pdf" type="button" data-rkcfm-yes>OK</button>
         </div>
       </div>
     </div>
@@ -798,8 +834,8 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
       custom:'M-16 17 h32 M-14 6 L1 -9 l7 7 L-7 13 Z M-14 6 l-2 8 l8 -1 M1 -9 l4 -4 q2 -2 4 0 l3 3 q2 2 0 4 l-4 4'
     };
     /* d = which of the three SET systems it belongs to (drives the checks);
-       v = which palette group + colour it is drawn in. Trophic pieces are
-       ECOLOGICAL components drawn in their own colour, so a food chain on its
+       v = which palette group + color it is drawn in. Trophic pieces are
+       ECOLOGICAL components drawn in their own color, so a food chain on its
        own still satisfies "all three systems represented". */
     var TYPES=[
       {id:'house',d:'soc',l:'Households'},   {id:'work',d:'soc',l:'Workers & jobs'},
@@ -1076,9 +1112,11 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
       });
     });
     wrap.querySelector('[data-clear]').addEventListener('click',function(){
+      if(!psHasWork(psState())){ psNote('There is nothing to clear.'); return; }
+      psConfirm('Clear the diagram and the write-up? Your title, name and biome stay. <b>Undo</b> brings it all back.','Clear it',function(){
       nodes.slice().forEach(removeNode); links=[]; redrawLinks(); emptyTx.style.display='';
       wrap.querySelector('[data-spark]').hidden=true;
-      clearWriteup(); analyse();
+      clearWriteup(); analyse(); });
     });
 
     /* ── presets ──
@@ -1191,6 +1229,9 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
     };
     wrap.querySelector('[data-preset]').addEventListener('change',function(e){
       var P=PRESETS[e.target.value]; if(!P) return;
+      if(!e.rkOK && psHasWork(psState())){ var sel=e.target, v=sel.value; sel.value='';
+        psConfirm('Load this example? It replaces what is in the tool now. <b>Undo</b> brings your work back.','Load it',function(){
+          sel.value=v; var ev=new Event('change'); ev.rkOK=true; sel.dispatchEvent(ev); }); return; }
       nodes.slice().forEach(removeNode); links=[];
       var made=P.n.map(function(o){
         var n=addNode(o[0],o[1],o[2]); if(o[3]) setLabel(n,o[3]); return n; });
@@ -1270,7 +1311,7 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
       if(lKind) lKind.value='Challenge';
       if(noAi) noAi.checked=false;
     }
-    function analyse(){
+    function analyse(){ psQueue();
       var cnt={soc:0,eco:0,tec:0};
       nodes.forEach(function(n){ cnt[n.dom]++; });
       var tot=Math.max(1,cnt.soc+cnt.eco+cnt.tec);
@@ -1321,9 +1362,9 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
       if(!nodes.length) v='Start by dragging in one thing you are interested in.';
       else if(!(cnt.soc&&cnt.eco&&cnt.tec)) v='Right now this is a <em>part</em> of a system, not a system. What is missing from '+
         (!cnt.soc?'the <b>social</b>':(!cnt.eco?'the <b>ecological</b>':'the <b>technical</b>'))+' side?';
-      else if(!cross) v='Three systems sitting on the same page are not yet interacting. Switch to <b>Connect</b> and draw an arrow between two different colours.';
+      else if(!cross) v='Three systems sitting on the same page are not yet interacting. Switch to <b>Connect</b> and draw an arrow between two different colors.';
       else if(!loopsCache.length) v='Good — the systems are talking. But nothing comes back around yet, so nothing can amplify or self-correct. Close a loop.';
-      else if(!triLoop) v='You have feedback. Now try to close a loop that passes through <b>all three</b> colours: that is a socio-ecological-technical system.';
+      else if(!triLoop) v='You have feedback. Now try to close a loop that passes through <b>all three</b> colors: that is a socio-ecological-technical system.';
       else v='<b>That is a SET.</b> Social, ecological and technical components in a loop that feeds back on itself — which means it can amplify, absorb, or tip. Shock it and see which.';
       verdictEl.innerHTML=v;
       report={cnt:cnt, cross:cross, loops:loopsCache, tri:triLoop, checks:checks,
@@ -1382,7 +1423,7 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
     var shockModal=wrap.querySelector('[data-shockmodal]');
     var shockSpark=wrap.querySelector('[data-shock-spark]');
     var shockResetT=null, shockGen=0;
-    /* one colour per outcome. 'comp' = reinforcing AND balancing feedback both in
+    /* one color per outcome. 'comp' = reinforcing AND balancing feedback both in
        reach, which is the interesting case and used to be reported as a runaway. */
     var SC={rein:'#A4373A', comp:'#BC8A2E', bal:'#2f7d4f', none:'#8c9a93'};
 
@@ -1711,6 +1752,98 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
     }
     wrap.querySelector('[data-pdf]').addEventListener('click', exportPDF);
 
+
+    /* ═══════ saving: browser autosave, Undo, and a file to Save / Open (review_kit.py) ═══════ */
+    var PS={key:'sos110-module1-set:v1', app:'sos110-module1-set-builder', ready:false, busy:false, hist:[], saveT:null, histT:null, noteT:null};
+    var rkUndo=wrap.querySelector('[data-undo]'), rkSaved=wrap.querySelector('[data-saved]'),
+        rkFile=wrap.querySelector('[data-rkfile]'), rkCfm=wrap.querySelector('[data-rkcfm]'), rkCfmFn=null;
+    function psKey(f){ for(var i=0;i<f.attributes.length;i++){ var a=f.attributes[i];
+      if(a.name.indexOf('data-')===0) return a.name+(a.value? '='+a.value : ''); } return ''; }
+    function psFields(){ return Array.prototype.slice.call(wrap.querySelectorAll('input,textarea,select')).filter(function(f){
+      return f.type!=='file' && !f.hasAttribute('data-preset') && !(f.closest && f.closest('[data-rename]')) && psKey(f); }); }
+    function psState(){
+      var F={}; psFields().forEach(function(f){ F[psKey(f)]= f.type==='checkbox'? f.checked : f.value; });
+      var idx={}; nodes.forEach(function(n,i){ idx[n.id]=i; });
+      return {v:1, app:PS.app, nodes:nodes.map(function(n){ return {t:n.type, x:Math.round(n.x), y:Math.round(n.y), l:n.label}; }),
+              links:links.map(function(l){ return [idx[l.a.id], idx[l.b.id], l.p]; }), fields:F}; }
+    function psSnap(){ return JSON.stringify(psState()); }
+    function psValid(d){ return !!d && typeof d==='object' && d.app===PS.app && Array.isArray(d.nodes) && Array.isArray(d.links); }
+    function psHasWork(d){ if(d.nodes.length) return true; var F=d.fields||{};
+      return Object.keys(F).some(function(k){ return F[k]===true || (typeof F[k]==='string' && F[k].trim() && !/^data-lenskind/.test(k)); }); }
+    function psLoad(d){
+      PS.busy=true;
+      try{
+        if(typeof renaming!=='undefined' && renaming){ renaming=null; renameBox.hidden=true; }
+        nodes.slice().forEach(removeNode); links=[];
+        var made=d.nodes.map(function(o){
+          if(!o || !TMAP[o.t]) return null;
+          var x=Math.max(52,Math.min(948,+o.x||500)), y=Math.max(52,Math.min(566,+o.y||310)), n=addNode(o.t,x,y);
+          if(typeof o.l==='string' && o.l.trim() && o.l!==n.label) setLabel(n, o.l.slice(0,80));
+          return n; });
+        d.links.forEach(function(o){ if(!Array.isArray(o)) return; var a=made[o[0]], b=made[o[1]];
+          if(a && b && a!==b && [1,-1,2].indexOf(o[2])>-1 && !links.some(function(k){ return k.a===a && k.b===b; })) links.push({a:a,b:b,p:o[2]}); });
+        var F=(d.fields && typeof d.fields==='object')? d.fields : {};
+        var setF=function(){ psFields().forEach(function(f){ var k=psKey(f); if(!(k in F)) return;
+          if(f.type==='checkbox') f.checked=!!F[k]; else f.value=String(F[k]==null? '' : F[k]).slice(0,6000); }); };
+        setF(); redrawLinks(); analyse();
+        setF(); analyse();            /* twice: some menus are rebuilt from the diagram */
+        emptyTx.style.display= nodes.length? 'none' : '';
+        var sp=wrap.querySelector('[data-spark]'); if(sp) sp.hidden=true;
+      } finally { PS.busy=false; } }
+    function psQueue(){ if(!PS.ready || PS.busy) return;
+      clearTimeout(PS.saveT); PS.saveT=setTimeout(psWrite,400);
+      clearTimeout(PS.histT); PS.histT=setTimeout(psCommit,500); }
+    function psCommit(){ PS.histT=null; var s=psSnap(); if(PS.hist[PS.hist.length-1]===s) return;
+      PS.hist.push(s); if(PS.hist.length>80) PS.hist.shift(); rkUndo.disabled=PS.hist.length<2; }
+    function psWrite(){ PS.saveT=null;
+      try{ localStorage.setItem(PS.key, psSnap()); rkSaved.classList.remove('warn');
+        if(!PS.noteT) rkSaved.textContent='Saved in this browser at '+new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})+'.'; }
+      catch(e){ rkSaved.textContent='This browser is not keeping your work. Use Save to download it.'; rkSaved.classList.add('warn'); } }
+    function psFlush(){ if(PS.histT){ clearTimeout(PS.histT); psCommit(); } if(PS.saveT){ clearTimeout(PS.saveT); psWrite(); } }
+    function psNote(t){ clearTimeout(PS.noteT); rkSaved.innerHTML=t; rkSaved.classList.remove('warn');
+      PS.noteT=setTimeout(function(){ PS.noteT=null; psWrite(); }, 4200); }
+    window.addEventListener('pagehide',psFlush);
+    document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') psFlush(); });
+
+    function psUndo(){ psFlush(); if(PS.hist.length<2){ psNote('Nothing to undo.'); return; }
+      PS.hist.pop(); psLoad(JSON.parse(PS.hist[PS.hist.length-1])); rkUndo.disabled=PS.hist.length<2; psWrite(); psNote('Undone.'); }
+    rkUndo.addEventListener('click',psUndo);
+    document.addEventListener('keydown',function(e){
+      if(!(e.metaKey||e.ctrlKey) || e.shiftKey || (e.key!=='z' && e.key!=='Z')) return;
+      if(!root.classList.contains('active') && document.querySelectorAll('.slide').length>1) return;
+      var t=e.target; if(t && t.closest && t.closest('input, textarea, select, [contenteditable]')) return;
+      if(wrap.querySelector('.bd-modal:not([hidden])')) return;
+      e.preventDefault(); psUndo(); });
+
+    /* a confirm box in the builder's own style */
+    function psConfirm(html, ok, fn){ wrap.querySelector('[data-rkcfm-t]').innerHTML=html;
+      wrap.querySelector('[data-rkcfm-yes]').textContent=ok; rkCfmFn=fn; rkCfm.hidden=false;
+      setTimeout(function(){ wrap.querySelector('[data-rkcfm-yes]').focus(); },30); }
+    wrap.querySelector('[data-rkcfm-yes]').addEventListener('click',function(){ rkCfm.hidden=true; var f=rkCfmFn; rkCfmFn=null; if(f) f(); });
+    wrap.querySelector('[data-rkcfm-no]').addEventListener('click',function(){ rkCfm.hidden=true; rkCfmFn=null; });
+    rkCfm.addEventListener('keydown',function(e){ e.stopPropagation(); if(e.key==='Escape'){ rkCfm.hidden=true; rkCfmFn=null; } });
+
+    /* Save: a .json file in Downloads. Open: read one back. */
+    function psSlug(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60) || 'my-biome-system'; }
+    wrap.querySelector('[data-save]').addEventListener('click',function(){ psFlush();
+      var nm=wrap.querySelector('[data-name]'), name=psSlug(nm && nm.value)+'.json',
+          blob=new Blob([JSON.stringify(psState(),null,1)],{type:'application/json'}), a=document.createElement('a');
+      a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },800);
+      psNote('Saved <b>'+name.replace(/[<>&]/g,'')+'</b> to your Downloads. <b>Open</b> picks up from it on any computer.'); });
+    wrap.querySelector('[data-open]').addEventListener('click',function(){ rkFile.value=''; rkFile.click(); });
+    rkFile.addEventListener('change',function(){ var f=rkFile.files && rkFile.files[0]; if(!f) return; var rd=new FileReader();
+      rd.onload=function(){ var d=null; try{ d=JSON.parse(rd.result); }catch(e){}
+        if(!psValid(d)){ psNote('That file is not a saved file from this tool.'); return; }
+        var fname=f.name.replace(/[<>&]/g,'');
+        var go=function(){ psFlush(); psLoad(d); psCommit(); psWrite(); psNote('Opened <b>'+fname+'</b>.'); };
+        if(psHasWork(JSON.parse(psSnap()))) psConfirm('Open <b>'+fname+'</b>? It replaces what is in the tool now. <b>Undo</b> brings it back.','Open it',go); else go(); };
+      rd.readAsText(f); });
+
+    /* bring back last session's work */
+    (function(){ var d=null; try{ d=JSON.parse(localStorage.getItem(PS.key)||'null'); }catch(e){}
+      if(psValid(d) && psHasWork(d)){ psLoad(d); psNote('Your work from last time is back.'); } })();
+    PS.ready=true; psCommit();
     svg.addEventListener('pointerdown',function(){ if(mode==='move'){ select(null); nodes.forEach(function(m){m.g.classList.remove('sel');}); } });
     analyse();
   })();</script>
