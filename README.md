@@ -6,7 +6,7 @@ a **socio-ecological-technical system** and export it as a one-page PDF.
 **Live:** https://ryanpcornell.github.io/sos110-module-1-set-builder/
 
 This is the same tool that appears as the last slide of the
-[Practice Assignment deck](https://ryanpcornell.github.io/sos110-module-1-group-assignment/),
+[Practice Assignment deck](https://ryanpcornell.github.io/sos110-in-class-assignment-practice/),
 published on its own so students can bookmark just the tool and work outside class.
 
 ## What it does
