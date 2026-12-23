@@ -1,12 +1,12 @@
 # Module 1 SET Builder
 
-A drag-and-drop sandbox for the SOS 110 Module 1 group assignment: map a biome as
+A drag-and-drop sandbox for the SOS 110 Practice Assignment (Module 1): map a biome as
 a **socio-ecological-technical system** and export it as a one-page PDF.
 
 **Live:** https://ryanpcornell.github.io/sos110-module-1-set-builder/
 
-This is the same tool that appears as slide 4 of the
-[Module 1 assignment deck](https://ryanpcornell.github.io/sos110-module-1-group-assignment/),
+This is the same tool that appears as the last slide of the
+[Practice Assignment deck](https://ryanpcornell.github.io/sos110-module-1-group-assignment/),
 published on its own so students can bookmark just the tool and work outside class.
 
 ## What it does
@@ -32,11 +32,14 @@ Two worked examples ship with it: **Coral reef & fishing town** (a full food cha
 wired into a fishing town, with a reinforcing price spiral racing a balancing
 survey-and-quota loop), plus **Managed fishery** and **Fast fashion**.
 
+## How-to video
+`howto.html` plays `media/module1-set-builder-how-to-2.mp4`. Inside a Canvas iframe it shows only the video.
+
 ## Under the hood
 One HTML file, no build step, no dependencies, no backend — nothing is uploaded
-and nothing is stored. The only external requests are Google Fonts.
+and work is saved only in the student's own browser. The only external requests are Google Fonts.
 
-Built from `_deck-builder/module1_set_builder.py` (shared with slide 4 of the
+Built from `_deck-builder/module1_set_builder.py` (shared with the last slide of the
 deck, so the two can never drift) via
 `_deck-builder/module1_set_builder_standalone.py`:
 

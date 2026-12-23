@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Module 1 SET Builder &mdash; map a biome as a socio-ecological-technical system</title>
-<meta name="description" content="Build the Module 1 group-assignment diagram: choose a biome, record its vegetation, precipitation and temperature, run a food chain from producers to apex predators, link the social, ecological and technical pieces with reinforcing and balancing arrows, then save the whole thing as a one-page PDF.">
+<meta name="description" content="Build the Practice Assignment diagram: choose a biome, record its vegetation, precipitation and temperature, run a food chain from producers to apex predators, link the social, ecological and technical pieces with reinforcing and balancing arrows, then save the whole thing as a one-page PDF.">
 <meta property="og:title" content="Module 1 SET Builder">
 <meta property="og:description" content="Choose a biome, build its food chain and its social-ecological-technical system, find the feedback loops, and save the assignment as a PDF. A teaching tool from SOS 110.">
 <meta property="og:type" content="website">
@@ -507,8 +507,12 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
 .bd-i b.pos{color:#2f7d4f; font-weight:900;} .bd-i b.neg{color:#A4373A; font-weight:900;}
 
 /* the in-class code box beside "Your name" (inclass_code.py) */
-.bd-code{width:7rem; text-transform:uppercase; letter-spacing:.04em; font-weight:700;}
-.bd-code::placeholder{text-transform:none; letter-spacing:0; font-weight:500;}
+/* the example menu gives up the room the code box takes, so Save as PDF stays on the first line at 1440 */
+.bd-toolbar .bd-preset{width:10.4rem; max-width:10.4rem;}
+/* the code box fits the longest code (COTTONWOOD-90, 13 characters) without clipping */
+.bd-toolbar .bd-name{width:8.2rem;} .bd-toolbar .bd-who{width:6.2rem;} .bd-toolbar .bd-code{width:7.4rem; padding-inline:.4rem; font-size:.68rem;}
+.bd-code{width:7.4rem; text-transform:uppercase; letter-spacing:0; font-weight:700;}
+.bd-code::placeholder{text-transform:none; letter-spacing:0; font-weight:500; font-size:.74rem;}
 .bd-code.ok{border-color:#2f7d4f !important; background:#eef7f0; color:#1f5e3a;}
 .bd-code.bad{border-color:#c0703a !important; background:#fdf3ec;}
 
@@ -561,7 +565,7 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
   <div class="bd-root" data-bd>
     <div class="bd-top">
       <div class="bd-titlewrap">
-        <div class="eyebrow">SOS 110 &nbsp;·&nbsp; Module 1 Group Assignment</div>
+        <div class="eyebrow">SOS 110 &nbsp;·&nbsp; Practice Assignment</div>
         <h2 class="heading bd-h">Build Your Own Socio-Ecological-Technical System</h2>
       </div>
       <div class="bd-toolbar">
@@ -800,7 +804,7 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
       </div>
     </div>
   </div>
-  <div class="footer">SOS 110 &middot; Building a Sustainable World &middot; Ryan Cornell &nbsp;·&nbsp; Module 1 Group Assignment</div>
+  <div class="footer">SOS 110 &middot; Building a Sustainable World &middot; Ryan Cornell &nbsp;·&nbsp; Practice Assignment</div>
   <script>(function(){
     var root=document.currentScript.closest('.bd-slide');
     if(!root||root.dataset.wired)return; root.dataset.wired='1';
@@ -1752,7 +1756,7 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
         '<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">'+
         '<style>'+PRINT_CSS+'</style></head><body>'+
         '<header class="pc-head">'+
-          '<div class="pc-kicker">SOS 110 &middot; Module 1 Group Assignment &middot; The Ecosystem Approach</div>'+
+          '<div class="pc-kicker">SOS 110 &middot; Practice Assignment &middot; The Ecosystem Approach</div>'+
           '<h1>'+pesc(title)+'</h1>'+
           '<div class="pc-meta">'+(who?'<strong>'+pesc(who)+'</strong> &middot; ':'')+when+icPrint()+'</div>'+
         '</header>'+
@@ -1770,7 +1774,7 @@ img.bleed{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
         lens+
         explSection()+
         ai+
-        '<footer class="pc-foot">Built in the Module 1 SET Builder &mdash; SOS 110, Module 1 Group Assignment. '+
+        '<footer class="pc-foot">Built in the Module 1 SET Builder &mdash; SOS 110, Practice Assignment. '+
           'Every student submits their own copy on Canvas.</footer>'+
         '</body></html>';
 
